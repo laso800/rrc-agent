@@ -1,0 +1,5 @@
+# crypto 题型镜像：base 已有 z3/pycryptodome，补充 sympy/gmpy2
+FROM ctf-sandbox:base
+
+RUN pip3 install --no-cache-dir --break-system-packages -i https://pypi.tuna.tsinghua.edu.cn/simple sympy gmpy2
+# SageMath 较大，按需单独构建：apt install sagemath

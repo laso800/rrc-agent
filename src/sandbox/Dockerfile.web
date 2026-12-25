@@ -1,0 +1,6 @@
+# web 题型镜像：在 base 上补充 Web 扫描/注入工具
+FROM ctf-sandbox:base
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffuf gobuster sqlmap nikto wfuzz dirb \
+    && rm -rf /var/lib/apt/lists/*

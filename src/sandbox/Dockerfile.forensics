@@ -1,0 +1,7 @@
+# forensics 题型镜像：补充取证工具
+FROM ctf-sandbox:base
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    binwalk foremost sleuthkit \
+    && pip3 install --no-cache-dir --break-system-packages -i https://pypi.tuna.tsinghua.edu.cn/simple volatility3 \
+    && rm -rf /var/lib/apt/lists/*

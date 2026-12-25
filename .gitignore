@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.local
+.env.cloud
+.env.drill
+runtime/

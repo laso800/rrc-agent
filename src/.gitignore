@@ -1,0 +1,14 @@
+.env
+__pycache__/
+*.pyc
+logs/
+flags.txt
+.venv/
+temp_work/
+assets/knowledge/index.json
+assets/skills/index.json
+agent_backup_*/
+.env.drill
+.env.prod.bak
+.env.local
+.env.cloud

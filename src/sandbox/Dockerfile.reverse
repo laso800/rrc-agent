@@ -1,0 +1,6 @@
+# reverse 题型镜像：base 已有 gdb/binutils/file，补充 radare2/upx
+FROM ctf-sandbox:base
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    radare2 upx-ucl \
+    && rm -rf /var/lib/apt/lists/*

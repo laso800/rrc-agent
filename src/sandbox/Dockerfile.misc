@@ -1,0 +1,6 @@
+# misc 题型镜像：补充隐写/图片/二维码工具
+FROM ctf-sandbox:base
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    steghide pngcheck zbar-tools ffmpeg imagemagick \
+    && rm -rf /var/lib/apt/lists/*

@@ -5,6 +5,14 @@
 本目录是从工作区整理出的「可搬移交付版」骨架（2026-12-26 建立）。
 目标：**拷到另一台 Windows 电脑 → 改一处路径 → 能跑。**
 
+
+## 0. 仓库与模型
+
+- 代码（GitHub，默认分支 `main`）：<https://github.com/laso800/rrc-agent>
+- 模型（ModelScope）：<https://www.modelscope.cn/models/laso666/rrc-ctf-agent-lora>
+  - 基座 `Qwen/Qwen3-8B`；4 个 LoRA adapter 均为「参考·实验（未达启用标准）」，**暂无最终版**（`final/` 为空）。
+- 原 Gitee 私有仓（历史归档）：<https://gitee.com/laso800/ctf_-agent>
+
 ---
 
 ## 1. 快速开始（另一台电脑）
@@ -16,23 +24,24 @@
    - `RUNTIME_DIR=` 改成你本机放运行数据的目录（如 `D:\RRC-runtime`）；
    - 其余一般不用动（模型默认走本地 Ollama `qwen3-8k:latest`）。
    - 想用云端 API：参考 `src\.env.cloud.example`（填 key / base_url / model）。
-3. 安装依赖（在交付目录根下）：
+3. 知识库索引（`knowledge/index.json`、`skills/index.json`）体积大、未入 git；首次检索会自动惰性重建，想手动重建：`cd src && ..\.venv\Scripts\python.exe rebuild_index.py`。
+4. 安装依赖（在交付目录根下）：
    ```
    python -m venv .venv
    .venv\Scripts\python -m pip install -r src\requirements.txt
    ```
-4. 准备本地模型（可选；不用本地模型可跳过，走云端 API）：
+5. 准备本地模型（可选；不用本地模型可跳过，走云端 API）：
    ```
    ollama pull qwen3:8b
    ollama create qwen3-8k -f scripts\Modelfile.qwen3-8k
    ```
-5. 启动 WebUI：
+6. 启动 WebUI：
    ```
    cd src
    ..\.venv\Scripts\python.exe -X utf8 webui.py
    ```
    浏览器打开 **http://127.0.0.1:18080**。
-6. 也可命令行：`cd src && ..\.venv\Scripts\python.exe -X utf8 main.py --file examples\demo_base64.md`。
+7. 也可命令行：`cd src && ..\.venv\Scripts\python.exe -X utf8 main.py --file examples\demo_base64.md`。
 
 > 端口默认 18080（可用 `src\.env` 的 `WEBUI_PORT` 改）。
 
@@ -63,5 +72,5 @@ RRC-deliverable\
 ## 4. 当前状态（v0 骨架，2026-12-26）
 
 - ✅ 已清理旧附件 / 旧备份 / 旧日志 / 旧 `docs/`；`OllamaSetup.exe` 已移出（在 `Tool\`）。
-- ✅ 已复制干净的 `src\`（去掉本机 `.env`、`__pycache__`）与 4 个 LoRA 适配器（见 `D:\RRC-models`）。
+- ✅ 已复制干净的 `src\`（去掉本机 `.env`、`__pycache__`）；4 个 LoRA 适配器已发布到 ModelScope（见 §0），本地镜像 `D:\RRC-models`。
 - ⏳ 待补：docs 现行文档、tests 集合、scripts（启动/Modelfile 等）、requirements 核对、`RUNTIME_DIR` 可搬移化说明、人读过程报告。

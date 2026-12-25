@@ -15,6 +15,10 @@
 
 ---
 
+## 0.1 资料库索引 `catalog/`
+
+`reference/` 全量 5.65 GB 原始资料**未上传**（太大）；`catalog/` 里有它的**目录结构 + 全量文件清单**（`reference_manifest_20261226.tsv.gz`，1.15 MB，131,878 行）和集合说明，见 `catalog/README.md`。实际可用的精选知识库在 `src/assets/`。
+
 ## 1. 快速开始（另一台电脑）
 
 前提：Windows 10/11 + Python 3.11；想跑本地模型还需装 Ollama（[下载](https://ollama.com/download/windows)）。

@@ -287,6 +287,16 @@ def _brief_listing(root, max_top=10, max_sub=8):
     return "; ".join(parts)
 
 
+def _cloud_runtime_now():
+    """当前是否云端运行（决定本地专用内容是否注入 prompt）。"""
+    m = (os.environ.get("AGENT_MODE") or "").strip().lower()
+    if m == "cloud":
+        return True
+    if m == "local":
+        return False
+    return not any(h in (os.environ.get("LLM_BASE_URL") or "") for h in ("127.0.0.1", "localhost", "11434"))
+
+
 def build_challenge_text(c, type_hint=None):
     """把题目拼成喂给 Agent 的文本（含附件绝对路径）。
 
@@ -351,8 +361,9 @@ def build_challenge_text(c, type_hint=None):
     else:
         lines += ["", "flag 格式：以题目要求为准，原样提交。"]
     # 专项提示（题型卡）：只有人工显式选择才注入；未选 / 未知 id → 不注入，保留通用流程
+    # 云端模式（AGENT_MODE=cloud）忽略题型卡：云端固定用完整版 CTF_PROMPT，不注入本地专项提示（12-26 确认）
     _th = str(type_hint if type_hint is not None else (c.get("type_hint") or "")).strip()
-    if _th:
+    if _th and not _cloud_runtime_now():
         try:
             from agent import type_hints as _type_hints
             _th_block = _type_hints.hint_block(_th)
